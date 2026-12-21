@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="starBody" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE27A"/>
+      <stop offset=".45" stop-color="#FFB703"/>
+      <stop offset="1" stop-color="#F77F00"/>
+    </linearGradient>
+    <linearGradient id="starShine" x1="8" y1="3" x2="14" y2="12" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8D6"/>
+      <stop offset="1" stop-color="#FFF8D6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 2.4 14.7 9h7.1l-5.7 4.3 2.2 6.8L12 16.2 5.7 20.1 7.9 13.3 2.2 9h7.1L12 2.4Z" fill="url(#starBody)"/>
+  <path d="M12 2.4 14.7 9h7.1l-5.7 4.3 2.2 6.8L12 16.2Z" fill="url(#starShine)"/>
+</svg>

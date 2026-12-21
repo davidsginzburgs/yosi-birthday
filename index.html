@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#faf7ef" />
+    <title>День рождения Йоси — список пожеланий</title>
+    <meta
+      name="description"
+      content="Список пожеланий Йоси: выберите подарок и забронируйте его без аккаунта."
+    />
+    <link rel="icon" href="assets/images/gift-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script>
+      (() => {
+        const key = "yosi-theme";
+        const saved = localStorage.getItem(key);
+        const theme =
+          saved === "light" || saved === "dark"
+            ? saved
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === "dark" ? "#171222" : "#faf7ef";
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="fx" id="fx" aria-hidden="true"></div>
+    <header class="masthead shell">
+      <a class="brand" href="#" aria-label="День рождения Йоси, к началу">
+        <span class="brand__mark" aria-hidden="true">✦</span>
+        <span>Йоси / День рождения</span>
+      </a>
+      <div class="masthead__actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Переключить тему"
+          title="Переключить тему"
+        >
+          <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+          <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+        </button>
+        <a class="masthead__link" href="#wishlist">К подаркам <span aria-hidden="true">↘</span></a>
+      </div>
+    </header>
+    <main>
+      <header class="hero shell">
+        <div class="hero__copy">
+          <p class="hero__kicker">ПОВОД ДЛЯ ПРАЗДНИКА</p>
+          <h1><span>День рождения</span>Йоси<span class="hero__bang">!</span></h1>
+          <p class="lead">Я собрал здесь подарки, которым буду рад. Если что-то приглянулось, закрепите подарок за собой, чтобы идеи не повторялись.</p>
+          <a class="btn btn--accent hero__action" href="#wishlist">Смотреть подарки <span aria-hidden="true">↘</span></a>
+        </div>
+        <figure class="hero__art" aria-hidden="true">
+          <div class="hero__frame">
+            <img class="hero__photo" src="assets/images/birthday.webp" width="1000" height="602" alt="" fetchpriority="high" />
+          </div>
+          <span class="hero__spark">✳</span>
+          <span class="hero__spark hero__spark--small">✦</span>
+          <figcaption class="hero__sticker">УРА!</figcaption>
+        </figure>
+        <div class="hero__folio" aria-hidden="true">✦</div>
+      </header>
+
+      <section id="wishlist" class="section shell" aria-labelledby="wishlist-title">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">ВИШЛИСТ / 01</p>
+            <h2 id="wishlist-title" tabindex="-1">Что подарить?</h2>
+            <p class="section__sub">Выберите подарок и закрепите его за собой</p>
+          </div>
+          <div class="section__tools">
+            <p class="section__meta" id="gift-count" role="status">Загрузка…</p>
+            <div class="sort" role="group" aria-label="Сортировка подарков. Повторный клик меняет направление">
+              <button type="button" class="sort__btn" data-sort="price" aria-pressed="false">Цена</button>
+              <button type="button" class="sort__btn" data-sort="need" aria-pressed="false">Нужда</button>
+              <button type="button" class="sort__btn is-active" data-sort="want" aria-pressed="true">Желательность ↓</button>
+            </div>
+          </div>
+        </div>
+        <div class="preview-note hidden" id="preview-note">
+          Сейчас открыт просмотр: список и фото доступны, а бронирование заработает, когда сайт будет на хостинге с PHP.
+        </div>
+        <div id="available-grid" class="grid"></div>
+        <div id="available-empty" class="empty-state hidden">
+          Все подарки уже забронированы. Спасибо!
+        </div>
+        <noscript><p class="empty-state">Включите JavaScript, чтобы увидеть подарки.</p></noscript>
+      </section>
+
+      <section id="reserved" class="section shell hidden" aria-labelledby="reserved-title">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">УЖЕ ВЫБРАЛИ</p>
+            <h2 id="reserved-title">Забронированные</h2>
+            <p class="section__sub">Эти подарки уже выбрали другие гости</p>
+          </div>
+        </div>
+        <div id="reserved-grid" class="grid"></div>
+      </section>
+    </main>
+    <footer class="footer shell">
+      <span><span aria-hidden="true">✦</span> День рождения Йоси</span>
+      <a href="#">К началу ↑</a>
+    </footer>
+
+    <dialog id="modal" class="modal" aria-labelledby="modal-title">
+        <p class="eyebrow">Бронирование</p>
+        <h2 id="modal-title"></h2>
+        <p class="modal__text">
+          Напишите своё имя — подарок закрепится за вами, и другие гости уже не смогут его
+          забронировать.
+        </p>
+        <form id="reserve-form" class="modal__form">
+          <label for="guest-name">Ваше имя</label>
+          <input
+            id="guest-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            placeholder="Например, Давид"
+            maxlength="40"
+            required
+            minlength="2"
+          />
+          <p id="modal-error" class="form-error hidden" role="alert"></p>
+          <div class="modal__actions">
+            <button type="button" class="btn btn--ghost" id="modal-cancel">Отмена</button>
+            <button type="submit" class="btn btn--accent" id="modal-submit">Забронировать</button>
+          </div>
+        </form>
+    </dialog>
+
+    <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-caption">
+      <div class="lightbox__view">
+        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Закрыть" autofocus>×</button>
+        <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Предыдущее фото">‹</button>
+        <img id="lightbox-image" class="lightbox__image" alt="" />
+        <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Следующее фото">›</button>
+        <p id="lightbox-caption" class="lightbox__caption"></p>
+      </div>
+    </dialog>
+
+    <script src="assets/app.js" defer></script>
+  </body>
+</html>

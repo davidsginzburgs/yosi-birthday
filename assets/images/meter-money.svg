@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="coinBody" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B8F2C8"/>
+      <stop offset=".4" stop-color="#57CC99"/>
+      <stop offset="1" stop-color="#2D6A4F"/>
+    </linearGradient>
+    <linearGradient id="coinRim" x1="5" y1="4" x2="18" y2="19" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8FFE4"/>
+      <stop offset="1" stop-color="#40916C"/>
+    </linearGradient>
+    <linearGradient id="coinShine" x1="6" y1="4" x2="14" y2="12" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="12" cy="12" r="9.2" fill="url(#coinBody)"/>
+  <circle cx="12" cy="12" r="7.1" fill="none" stroke="url(#coinRim)" stroke-width="1.45"/>
+  <path d="M13.7 8.2h-2.05c-1.25 0-2.15.72-2.15 1.85 0 1.02.7 1.58 2.05 1.9l1.05.24c.72.16 1.08.42 1.08.92 0 .58-.5.95-1.35.95H9.45" stroke="#F1FFF6" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 7.35V16.7" stroke="#F1FFF6" stroke-width="1.55" stroke-linecap="round"/>
+  <path d="M7.2 6.4c2.2-2 5.4-2.5 7.8-1.2" stroke="url(#coinShine)" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
